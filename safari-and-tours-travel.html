@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safari &amp; City Tours – Explore Uganda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f1fbf4;--surface:#fff;--ink:#1f1b3a;--muted:#6b6890;--line:#d9f2e1;
+  --brand:#4cc872;--brand2:#86e3a3;--deep:#2f9e57;--accent:#ffb84d;--ok:#22b07d;
+  --shadow:0 10px 30px rgba(47,158,87,.14);--shadow-lg:0 24px 60px rgba(47,158,87,.28);
+  --r:18px;--font:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1f16;--surface:#15291d;--ink:#f0eeff;--muted:#a9a5d1;--line:#22402f;
+    --shadow:0 10px 30px rgba(0,0,0,.4);--shadow-lg:0 24px 60px rgba(0,0,0,.6);color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.2}
+.wrap{width:min(1180px,92%);margin:auto}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(47,158,87,.12);transition:box-shadow .3s}
+nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+.logo-img{height:64px;width:auto;background:#fff;border-radius:14px;padding:4px 8px;box-shadow:0 6px 16px rgba(47,158,87,.28);transition:transform .4s,box-shadow .4s}
+.logo:hover .logo-img{transform:scale(1.07) rotate(-2deg);box-shadow:0 12px 26px rgba(47,158,87,.45)}
+.logo b{color:var(--brand)}
+@media (max-width:520px){.logo-txt{display:none}}
+.links{display:flex;gap:6px;list-style:none;align-items:center}
+.links a{display:block;padding:9px 16px;border-radius:999px;font-weight:500;font-size:.95rem;position:relative;transition:all .3s}
+.links a:hover{background:var(--line);transform:translateY(-2px)}
+.links a.active{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(76,200,114,.45)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+.burger span{display:block;width:24px;height:3px;background:currentColor;margin:5px auto;border-radius:3px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border:0;border-radius:999px;font:600 .95rem var(--font);cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,60,20,.35);background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 22px rgba(76,200,114,.45);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4),transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(76,200,114,.55)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.btn.light{background:#fff;color:var(--deep);text-shadow:none;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.btn.sm{padding:8px 18px;font-size:.85rem}
+.btn.light:hover{background:var(--deep);color:#fff}
+.btn.sm:hover{letter-spacing:.03em}
+.chip:hover{background:var(--line);border-color:var(--brand);color:var(--deep)}
+.chip.on:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.burger{border-radius:12px;transition:background .3s,transform .3s}
+.burger:hover{background:var(--line);transform:scale(1.1)}
+.dots button:hover{background:#fff;transform:scale(1.35)}
+.arrow:hover{background:var(--brand);color:#fff}
+.top:hover{background:var(--deep);transform:translateY(-6px) scale(1.1)}
+.btn:focus-visible,.chip:focus-visible,.arrow:focus-visible,.top:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.page{display:none}
+.page.active{display:block;animation:pageIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{position:relative;color:#fff;background-size:cover;background-position:center;background-repeat:no-repeat;overflow:hidden;padding:90px 0 190px;text-align:center}
+.hero.small{padding:70px 0 130px}
+.hero h1{font-size:clamp(2.1rem,6vw,4rem);font-weight:800;text-shadow:0 6px 24px rgba(0,0,0,.25);animation:pageIn 1s .1s both}
+.hero p{max-width:620px;margin:16px auto 0;opacity:.92;font-size:1.1rem;animation:pageIn 1s .3s both}
+.float{position:absolute;font-size:2.4rem;opacity:.35;animation:bob 6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.float:nth-of-type(2){animation-delay:-2s;animation-duration:8s}
+.float:nth-of-type(3){animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-28px) rotate(8deg)}}
+.hills{position:absolute;bottom:-1px;left:0;width:100%;height:150px}
+.hills .h1{animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-30px)}}
+.search{position:relative;z-index:3;margin:-70px auto 0;background:var(--surface);border-radius:22px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;box-shadow:var(--shadow-lg);animation:pageIn 1s .5s both}
+.search label{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;padding-left:4px}
+
+input,select,textarea{width:100%;font:500 .95rem var(--font);padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border-color .3s,box-shadow .3s,transform .3s;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(76,200,114,.18);transform:translateY(-2px)}
+.err{border-color:#e5484d!important}
+
+section.block{padding:90px 0 20px}
+.title{text-align:center;margin-bottom:46px}
+.title small{color:var(--brand);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.title h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-top:6px}
+.title p{color:var(--muted);max-width:560px;margin:10px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-12px) rotate(-.4deg);box-shadow:var(--shadow-lg)}
+.scene{height:190px;display:grid;place-items:center;font-size:4.4rem;position:relative;overflow:hidden;background:var(--g)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.05)}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,29,23,.16),rgba(18,29,23,.38));z-index:1}
+.tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);color:var(--deep);padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;z-index:3}
+.card .body{padding:20px 22px 24px}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.9rem}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px;margin-top:-1px}
+.stat{background:var(--surface);border-radius:var(--r);padding:28px 16px;text-align:center;box-shadow:var(--shadow);transition:transform .4s}
+.stat:hover{transform:translateY(-8px)}
+.stat b{display:block;font-size:2.4rem;font-weight:800;color:var(--brand)}
+.stat span{color:var(--muted);font-size:.9rem}
+
+.slider{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);height:380px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:0 8%;color:#fff;background:var(--g);opacity:0;transform:scale(1.08);transition:opacity 1s,transform 1.6s;gap:30px}
+.slide.on{opacity:1;transform:none}
+.slide h3{font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:8px}
+.slide p{max-width:420px;margin-bottom:18px;opacity:.95}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots button{width:12px;height:12px;border-radius:12px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:all .4s}
+.dots button.on{width:34px;background:#fff}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--deep);font-size:1.3rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .3s}
+.arrow:hover{transform:translateY(-50%) scale(1.15)}
+.arrow.prev{left:14px}.arrow.next{right:14px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.split .art{aspect-ratio:1;max-width:420px;margin:auto;border-radius:50%;background:linear-gradient(135deg,var(--brand),#c8f5d6);display:grid;place-items:center;font-size:8rem;box-shadow:var(--shadow-lg);animation:morph 9s ease-in-out infinite}
+@keyframes morph{50%{border-radius:42% 58% 55% 45%/50% 40% 60% 50%;transform:rotate(4deg)}}
+.checks{list-style:none;margin:18px 0 26px}
+.checks li{padding:7px 0 7px 34px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:.75rem;display:grid;place-items:center}
+
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-20px 0 34px}
+.chip{padding:9px 22px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:600 .9rem var(--font);cursor:pointer;transition:all .3s}
+.chip:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(76,200,114,.45)}
+.card.hide{display:none}
+.card.pop{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+
+.tbl{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+thead{background:linear-gradient(135deg,var(--deep),var(--brand))}
+th{color:#fff;text-align:left;padding:18px 20px;font-weight:600}
+td{padding:18px 20px;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .3s,transform .3s}
+tbody tr:hover{background:var(--line);transform:scale(1.01)}
+tbody tr:last-child td{border:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--line);font-size:.8rem;font-weight:600;color:var(--brand)}
+.price{font-weight:800;color:var(--brand)}
+
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-top:-70px;position:relative;z-index:3}
+.panel{background:var(--surface);border-radius:22px;padding:34px;box-shadow:var(--shadow-lg)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.msg{color:#e5484d;font-size:.8rem;min-height:1em;display:block}
+.info{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.info i{font-style:normal;flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--line);font-size:1.3rem;transition:transform .4s}
+.info:hover i{transform:rotate(-10deg) scale(1.12)}
+.map{height:300px;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.map iframe{display:block;width:100%;height:100%;border:0}
+
+.modal{position:fixed;inset:0;background:rgba(20,16,50,.6);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal .box{background:var(--surface);border-radius:24px;padding:40px 34px;max-width:420px;width:90%;text-align:center;box-shadow:var(--shadow-lg);transform:scale(.7) translateY(30px);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.modal.show .box{transform:none}
+.tick{width:80px;height:80px;border-radius:50%;background:var(--ok);color:#fff;font-size:2.4rem;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 0 rgba(34,176,125,.6);animation:ring 1.6s infinite}
+.tick::before{content:"✓"}
+@keyframes ring{to{box-shadow:0 0 0 26px rgba(34,176,125,0)}}
+
+.cta{margin:90px auto 0;border-radius:26px;padding:54px 30px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--deep),var(--brand));box-shadow:var(--shadow-lg)}
+.cta h2{margin-bottom:10px}.cta p{margin-bottom:22px;opacity:.9}
+footer{margin-top:90px;background:#0f2a1a;color:#cfeedd;padding:50px 0 24px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin-bottom:10px}
+footer a{display:block;padding:3px 0;transition:all .3s}
+footer a:hover{color:#fff;transform:translateX(6px)}
+.copy{border-top:1px solid #24503a;margin-top:30px;padding-top:18px;text-align:center;font-size:.85rem}
+.top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(20px);transition:.4s;z-index:40}
+.top.show{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .search{grid-template-columns:1fr 1fr}
+  .split,.contact,.fgrid{grid-template-columns:1fr}
+  .contact{margin-top:-60px}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  .links{position:absolute;top:84px;left:0;right:0;background:var(--surface);flex-direction:column;padding:14px;box-shadow:0 20px 30px rgba(0,0,0,.15);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s}
+  .links.open{transform:none;opacity:1;pointer-events:auto}
+  .links a{text-align:center}
+  .slider{height:440px}
+  .slide{flex-direction:column;justify-content:center;text-align:center;padding:30px 28px 50px}
+  .search{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="#home" class="logo"><img class="logo-img" src="logo.png" alt="Safari Tour logo"><span class="logo-txt">Safari <b>&amp;</b> City Tours</span></a>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="links" id="links">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#destinations" data-nav="destinations">Destinations</a></li>
+      <li><a href="#packages" data-nav="packages">Packages</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<div class="page" id="page-home">
+  <div class="hero" style="background-image:linear-gradient(135deg,rgba(23,94,66,.48),rgba(44,122,88,.52)),url('hero1.jpg')">
+    <span class="float" style="top:14%;left:8%"></span><span class="float" style="top:55%;right:9%"></span><span class="float" style="top:20%;right:22%"></span>
+    <div class="wrap">
+      <h1>Let’s travel and explore</h1>
+      <p>Wildlife safaris, vibrant city tours and sun-soaked beaches — handcrafted day trips and packages across the Pearl of Africa.</p>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 150" preserveAspectRatio="none"><path class="h1" fill="#ffffff" fill-opacity=".35" d="M-60 150V70L180 20l180 60 200-50 220 70 200-60 260 50 160-40v100z"/><path fill="var(--bg)" d="M0 150V105C240 60 480 140 720 100s480-40 720 10v40z"/></svg>
+  </div>
+  <div class="wrap">
+    <form class="search" id="searchForm">
+      <div><label for="sDest">Destination</label><select id="sDest"><option value="all">Anywhere</option><option value="park">National Parks</option><option value="city">City Landmarks</option><option value="beach">Beaches</option></select></div>
+      <div><label for="sDate">Date</label><input type="date" id="sDate"></div>
+      <div><label for="sPeople">Travellers</label><select id="sPeople"><option>1 person</option><option>2 people</option><option>3–5 people</option><option>6+ people</option></select></div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <section class="block">
+      <div class="split">
+        <div class="art reveal"></div>
+        <div class="reveal" style="--d:.15s">
+          <div class="title" style="text-align:left;margin-bottom:10px"><small>About us</small><h2>We are your travel pointer</h2></div>
+          <p style="color:var(--muted)">Safari &amp; City Tours is a local travel agency that turns trips into stories. Our friendly guides know every road, trail and hidden spot, so you can relax and enjoy.</p>
+          <ul class="checks"><li>Local, licensed and experienced guides</li><li>Transparent prices — no hidden fees</li><li>Day tours and multi-day packages</li></ul>
+          <a class="btn" href="#packages">See packages →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:60px">
+      <div class="stats">
+        <div class="stat reveal"><b data-count="678">0</b><span>Happy travellers</span></div>
+        <div class="stat reveal" style="--d:.1s"><b data-count="2547">0</b><span>Tours completed</span></div>
+        <div class="stat reveal" style="--d:.2s"><b data-count="98" data-suffix="%">0</b><span>Satisfaction</span></div>
+        <div class="stat reveal" style="--d:.3s"><b data-count="12">0</b><span>Years of experience</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="title reveal"><small>Featured tours</small><h2>Most liked tours</h2><p>Our travellers’ all-time favourites.</p></div>
+      <div class="slider reveal" id="slider">
+        <div class="slide on" style="--g:linear-gradient(135deg,rgba(29,151,108,.72),rgba(58,123,213,.66)),url('murchison.jpg');background-size:cover;background-position:center;background-repeat:no-repeat"><div><h3>Murchison Falls Safari</h3><p>Cruise the Nile beneath thundering falls and spot elephants, giraffes and lions.</p><a class="btn light sm" href="#packages">View package</a></div></div>
+        <div class="slide" style="--g:linear-gradient(135deg,rgba(247,151,30,.72),rgba(229,72,77,.72)),url('kampalacity1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat"><div><h3>Kampala City Day Tour</h3><p>Royal tombs, bustling markets, cathedrals and the best street food in town.</p><a class="btn light sm" href="#packages">View package</a></div></div>
+        <div class="slide" style="--g:linear-gradient(135deg,rgba(17,153,142,.72),rgba(76,200,114,.65)),url('ssesse2.jpg');background-size:cover;background-position:center;background-repeat:no-repeat"><div><h3>Ssese Islands Beach Escape</h3><p>Golden sand, calm Lake Victoria waters and unforgettable sunsets.</p><a class="btn light sm" href="#packages">View package</a></div></div>
+        <button class="arrow prev" id="prev" aria-label="Previous">‹</button><button class="arrow next" id="next" aria-label="Next">›</button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <div class="cta reveal"><h2>Ready for your next adventure?</h2><p>Tell us where you want to go — we’ll plan the rest.</p><a class="btn light" href="#contact">Plan my trip</a></div>
+  </div>
+</div>
+
+<div class="page" id="page-destinations">
+  <div class="hero small" style="background-image:linear-gradient(135deg,rgba(22,60,56,.38),rgba(52,78,66,.52)),url('hero2.jpg')">
+    <span class="float" style="top:18%;left:10%"></span><span class="float" style="top:50%;right:12%"></span><span class="float" style="top:15%;right:30%"></span>
+    <div class="wrap"><h1>Top destinations</h1><p>Parks, city landmarks and beaches — pick your next backdrop.</p></div>
+  </div>
+  <div class="wrap">
+    <section class="block" style="padding-top:60px">
+      <div class="filters" id="filters"><button class="chip on" data-f="all">All</button><button class="chip" data-f="park">Parks</button><button class="chip" data-f="city">City Landmarks</button><button class="chip" data-f="beach">Beaches</button></div>
+      <div class="grid" id="destGrid"></div>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="page-packages">
+  <div class="hero small" style="background-image:linear-gradient(135deg,rgba(22,60,56,.38),rgba(48,89,95,.50)),url('hero3.jpg')">
+    <span class="float" style="top:20%;left:9%"></span><span class="float" style="top:50%;right:10%"></span><span class="float" style="top:14%;right:26%"></span>
+    <div class="wrap"><h1>Tour packages &amp; pricing</h1><p>Clear prices, flexible durations and everything you need included.</p></div>
+  </div>
+  <div class="wrap">
+    <section class="block" style="padding-top:60px">
+      <div class="tbl reveal">
+        <table>
+          <thead><tr><th>Package</th><th>Type</th><th>Duration</th><th>Includes</th><th>Price (UGX)</th><th></th></tr></thead>
+          <tbody id="pkgBody"></tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:16px;text-align:center">Prices are per person, based on 2+ travellers.</p>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="page-contact">
+  <div class="hero small" style="background-image:linear-gradient(135deg,rgba(18,40,41,.45),rgba(44,120,108,.48)),url('hero4.jpg')">
+    <span class="float" style="top:20%;left:12%"></span><span class="float" style="top:48%;right:12%"></span><span class="float" style="top:16%;right:28%"></span>
+    <div class="wrap"><h1>Contact us</h1><p>Questions or ready to book? Drop us a line — we reply within a day.</p></div>
+  </div>
+  <div class="wrap">
+    <div class="contact">
+      <form class="panel reveal" id="form" novalidate>
+        <h3 style="margin-bottom:20px">Send us a message</h3>
+        <div class="field"><label for="fName">Name</label><input id="fName" placeholder="Your full name"><span class="msg"></span></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="you@example.com"><span class="msg"></span></div>
+        <div class="field"><label for="fTour">Tour choice</label><select id="fTour"></select><span class="msg"></span></div>
+        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" rows="4" placeholder="Tell us about your trip…"></textarea><span class="msg"></span></div>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+      <aside class="panel reveal" style="--d:.15s">
+        <h3 style="margin-bottom:20px">Office details</h3>
+        <div class="info"><i>⌂</i><div><b>Safari &amp; City Tours</b><br><span style="color:var(--muted)">Near Entebbe Botanical Gardens, Entebbe, Uganda</span></div></div>
+        <div class="info"><i>☎</i><div><b>Call us</b><br><span style="color:var(--muted)">+256 745325668</span></div></div>
+        <div class="info"><i>✉</i><div><b>Email</b><br><span style="color:var(--muted)">safarictours16@gmail.com</span></div></div>
+        <div class="info"><i>◷</i><div><b>Open hours</b><br><span style="color:var(--muted)">Mon–Sat, 8:00 AM – 6:00 PM</span></div></div>
+        <div class="map"><iframe src="https://maps.google.com/maps?ll=0.0512,32.4637&z=14&output=embed" title="Map centered on Entebbe, Uganda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      </aside>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Safari &amp; City Tours</h4><p>Showcasing Uganda’s parks, cities and beaches since 2014.</p></div>
+      <div><h4>Explore</h4><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div>
+      <div><h4>Get in touch</h4><a href="#contact">Safari &amp; City Tours, Entebbe, Uganda</a><a href="#contact">+256 745325668</a></div>
+    </div>
+    <div class="copy">© 2026 Safari &amp; City Tours</div>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">↑</button>
+<div class="modal" id="modal"><div class="box"><div class="tick"></div><h3>Message sent!</h3><p id="modalText" style="color:var(--muted);margin:8px 0 22px"></p><button class="btn" id="closeModal">Awesome</button></div></div>
+
+<script>
+const destinations = [
+  {n:"Queen Elizabeth National Park",t:"park",img:"queenelizabeth.jpg",g:"#11998e,#38ef7d",d:"Tree-climbing lions, hippos and the famous Kazinga Channel boat cruise."},
+  {n:"Murchison Falls",t:"park",img:"murchison.jpg",g:"#1d976c,#3a7bd5",d:"The Nile squeezes through a gap to create a spectacular roaring waterfall."},
+  {n:"Bwindi Impenetrable Forest",t:"park",img:"bwindi.jpg",g:"#134e5e,#71b280",d:"Misty rainforest trails and close encounters with mountain gorillas."},
+  {n:"Kasubi Royal Tombs",t:"city",img:"kasubitombs.jpg",g:"#f7971e,#e5484d",d:"A UNESCO heritage site and the cultural heart of the Buganda Kingdom."},
+  {n:"Source of the Nile, Jinja",t:"city",img:"sourceofthenile.jpg",g:"#ee0979,#ff6a00",d:"Stand where the world’s longest river begins its journey to the sea."},
+  {n:"Kampala Old Town",t:"city",img:"oldtown.jpg",g:"#56ab2f,#a8e063",d:"Markets, mosques and cathedrals set across Kampala’s famous seven hills."},
+  {n:"Ssese Islands",t:"beach",img:"ssesse1.jpg",g:"#00b4db,#0083b0",d:"Quiet white-sand beaches, palm trees and calm Lake Victoria waters."},
+  {n:"Lido Beach, Entebbe",t:"beach",img:"lidobeach.jpg",g:"#fbc2eb,#f6819b",d:"Sunset swims, lakeside dining and relaxed weekend vibes near the airport."}
+];
+const packages = [
+  {n:"Kampala City Day Tour",t:"City",dur:"1 day",inc:"Guide, lunch, entry fees",p:120000},
+  {n:"Jinja Source of the Nile",t:"City",dur:"1 day",inc:"Transport, boat trip, lunch",p:250000},
+  {n:"Entebbe Beach & Botanical Garden",t:"Beach",dur:"1 day",inc:"Transport, entry, snacks",p:180000},
+  {n:"Ssese Islands Beach Escape",t:"Beach",dur:"2 days",inc:"Ferry, lodging, meals",p:520000},
+  {n:"Queen Elizabeth Safari",t:"Park",dur:"3 days",inc:"4x4 van, lodge, game drives",p:1300000},
+  {n:"Murchison Falls Safari",t:"Park",dur:"3 days",inc:"Boat cruise, lodge, meals",p:1450000}
+];
+const label={park:"Park",city:"City",beach:"Beach"};
+const fmt=n=>n.toLocaleString("en-US");
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+$("#destGrid").innerHTML=destinations.map((d,i)=>`
+<article class="card reveal" data-type="${d.t}" style="--d:${(i%4)*.08}s">
+ <div class="scene" style="--g:linear-gradient(135deg,${d.g})">
+  <img src="${d.img}" alt="${d.n}" loading="lazy"><span class="tag">${label[d.t]}</span>
+ </div>
+ <div class="body"><h3>${d.n}</h3><p>${d.d}</p><div class="meta"><a class="btn sm" href="#packages">View tours</a></div></div>
+</article>`).join("");
+
+$("#pkgBody").innerHTML=packages.map(p=>`
+<tr><td><b>${p.n}</b></td><td><span class="pill">${p.t}</span></td><td>${p.dur}</td><td>${p.inc}</td>
+<td class="price">${fmt(p.p)}</td><td><button class="btn sm" data-book="${p.n}">Book now</button></td></tr>`).join("");
+
+$("#fTour").innerHTML='<option value="">Select a tour…</option>'+packages.map(p=>`<option>${p.n}</option>`).join("");
+
+const pages=["home","destinations","packages","contact"];
+function route(){
+ const id=pages.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));
+ $$("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===id));
+ $("#links").classList.remove("open");$("#burger").classList.remove("open");
+ window.scrollTo({top:0,behavior:"instant"});
+ setTimeout(observe,50);
+ if(id==="home")runCounters();
+ document.title="Safari & City Tours – "+id.charAt(0).toUpperCase()+id.slice(1);
+}
+addEventListener("hashchange",route);
+
+$("#burger").onclick=e=>{e.currentTarget.classList.toggle("open");$("#links").classList.toggle("open")};
+addEventListener("scroll",()=>$("#top").classList.toggle("show",scrollY>500),{passive:true});
+$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+function observe(){ $$(".page.active .reveal:not(.in)").forEach(el=>io.observe(el)); }
+
+function runCounters(){
+ $$("[data-count]").forEach(el=>{
+  const end=+el.dataset.count,suf=el.dataset.suffix||"+",t0=performance.now();
+  (function tick(t){
+   const k=Math.min((t-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-k,3)));
+   el.textContent=fmt(v)+(k===1?suf:"");
+   if(k<1)requestAnimationFrame(tick);
+  })(t0);
+ });
+}
+
+const slides=$$(".slide"),dots=$("#dots");let cur=0,timer;
+slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Slide "+(i+1));b.onclick=()=>go(i,true);dots.appendChild(b)});
+function go(i,manual){
+ cur=(i+slides.length)%slides.length;
+ slides.forEach((s,k)=>s.classList.toggle("on",k===cur));
+ $$("button",dots).forEach((b,k)=>b.classList.toggle("on",k===cur));
+ if(manual){clearInterval(timer);timer=setInterval(()=>go(cur+1),5000)}
+}
+$("#prev").onclick=()=>go(cur-1,true);
+$("#next").onclick=()=>go(cur+1,true);
+go(0,true);
+
+$("#searchForm").onsubmit=e=>{e.preventDefault();setFilter($("#sDest").value);location.hash="destinations"};
+
+function setFilter(f){
+ $$(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f===f));
+ $$("#destGrid .card").forEach(c=>{
+  const show=f==="all"||c.dataset.type===f;
+  c.classList.toggle("hide",!show);
+  if(show){c.classList.add("in");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
+ });
+}
+$("#filters").onclick=e=>{if(e.target.dataset.f)setFilter(e.target.dataset.f)};
+
+$("#pkgBody").onclick=e=>{
+ const b=e.target.closest("[data-book]");
+ if(b){$("#fTour").value=b.dataset.book;location.hash="contact"}
+};
+
+const rules={
+ fName:v=>v.trim().length>=2||"Please enter your name.",
+ fEmail:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||"Enter a valid email address.",
+ fTour:v=>v!==""||"Please choose a tour.",
+ fMsg:v=>v.trim().length>=10||"Message should be at least 10 characters."
+};
+function check(id){
+ const el=$("#"+id),r=rules[id](el.value),bad=r!==true;
+ el.classList.toggle("err",bad);el.nextElementSibling.textContent=bad?r:"";
+ return !bad;
+}
+Object.keys(rules).forEach(id=>$("#"+id).addEventListener("input",()=>check(id)));
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ if(Object.keys(rules).map(check).every(Boolean)){
+  $("#modalText").textContent="Thanks, "+$("#fName").value.trim().split(" ")[0]+"! We’ll reply about the "+$("#fTour").value+" within 24 hours.";
+  $("#modal").classList.add("show");e.target.reset();
+ }
+};
+const closeM=()=>$("#modal").classList.remove("show");
+$("#closeModal").onclick=closeM;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeM()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+
+route();
+</script>
+</body>
+</html>
